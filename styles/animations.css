@@ -1,11 +1,75 @@
-/* Опишите в этом файле все keyframes для проекта и стили анимаций иконки Like.
+.like-icon .contour {
+  fill: var(--ink);
+  transition: fill 0.1s linear;
+}
 
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
+.like-icon .core {
+  fill: transparent;
+  transition: fill 0.3s linear 0.03s;
+}
 
-*/
+.like-icon .main-body {
+  fill: transparent;
+  transition: fill 0.3s linear;
+}
+
+.like-icon .sparks {
+  opacity: 0;
+  fill: var(--heart-fill);
+}
+
+.card__icon-button:hover .core,
+.card__icon-button:active .core,
+.like-icon.is-liked .core {
+  fill: var(--ink);
+  transition-delay: 0s;
+}
+
+.card__icon-button:hover .main-body,
+.card__icon-button:active .main-body,
+.like-icon.is-liked .main-body {
+  fill: var(--ink);
+  transition-delay: 0.05s;
+}
+
+.card__icon-button:active .like-icon :is(.core, .main-body),
+.like-icon.is-liked .heart :is(.core, .main-body),
+.like-icon.is-liked .contour {
+  fill: var(--heart-fill);
+}
+
+.like-icon.is-liked .contour {
+  transition: fill 0.3s linear 0.06s;
+}
+
+.like-icon.is-liked .heart {
+  transform-origin: center;
+  animation: heartbeat 0.3s ease-in 0.1s 2 alternate;
+}
+
+.like-icon.is-liked .sparks {
+  animation: spark 0.3s ease-in 0.3s 2 alternate;
+}
+
+@keyframes heartbeat {
+  to {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes spark {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
